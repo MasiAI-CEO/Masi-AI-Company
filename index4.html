@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASI-AI | Inteligencja Medyczna</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2c52a1; /* Kolor z logo */
+            --primary-green: #40c4aa; /* Kolor z logo */
+            --dark-text: #1a1a1a;
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: var(--white);
+            scroll-behavior: smooth;
+        }
+
+        /* Nawigacja */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 10%;
+            background: rgba(255, 255, 255, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo span {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary-green);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li { margin-left: 2rem; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary-green); }
+
+        /* Sekcja Hero */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #f0f7f6 0%, #e8edf5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 10%;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary-green);
+            transform: translateY(-3px);
+        }
+
+        /* Usługi / Technologie */
+        .services { padding: 100px 10%; background: var(--white); }
+        .section-title { text-align: center; margin-bottom: 4rem; }
+        .section-title h2 { font-size: 2.5rem; color: var(--primary-blue); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            padding: 3rem 2rem;
+            background: var(--light-bg);
+            border-radius: 20px;
+            transition: all 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--primary-green);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .card h3 { margin-bottom: 1rem; color: var(--primary-blue); }
+
+        /* Kontakt */
+        .contact { padding: 100px 10%; background: var(--light-bg); text-align: center; }
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            text-align: left;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        /* Stopka */
+        footer {
+            background: var(--primary-blue);
+            color: white;
+            padding: 3rem 10%;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+        }
+		.about-section {
+            padding: 100px 10%;
+            background-color: #ffffff;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 30px;
+        }
+
+        .about-column {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .column-header {
+            color: var(--primary-blue);
+            border-bottom: 2px solid var(--primary-green);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .values-list {
+            list-style: none;
+        }
+
+        .values-list li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        /* Mały akcent graficzny przed punktami */
+        .values-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+
+        .goals-box h4 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .goals-box ul {
+            padding-left: 20px;
+        }
+
+        .goals-box li {
+            margin-bottom: 8px;
+        }
+
+        /* Responsywność dla telefonów */
+        @media (max-width: 900px) {
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+			
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            MASI-AI
+            <span>Inteligencja Medyczna</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Start</a></li>
+            <li><a href="#about">O nas</a></li>
+            <li><a href="#tech">Technologie</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Przyszłość Medycyny wsparta AI</h1>
+            <p>W MASI-AI łączymy zaawansowane algorytmy uczenia maszynowego z wiedzą medyczną, aby dostarczać precyzyjną diagnostykę i optymalizację leczenia.</p>
+            <a href="#contact" class="btn">Skonsultuj projekt</a>
+        </div>
+    </section>
+	
+	<section id="about" class="about-section">
+        <div class="section-title">
+            <h2>O MASI-AI</h2>
+            <p>Poznaj fundamenty naszej działalności i wizję przyszłości medycyny.</p>
+        </div>
+
+        <div class="about-container">
+            <div class="about-column">
+                <h3 class="column-header">Nasze Wartości</h3>
+                <ul class="values-list">
+                    <li><strong>1. Zdrowie i bezpieczeństwo:</strong> Zawsze stawiamy dobro i zdrowie pacjenta na pierwszym miejscu.</li>
+                    <li><strong>2. Wsparcie, nie zastępowanie:</strong> Tworzymy technologię wspomagającą decyzje, zachowując kluczową rolę lekarza.</li>
+                    <li><strong>3. Innowacyjność:</strong> Nieustannie rozwijamy algorytmy AI w oparciu o najnowsze technologie.</li>
+                    <li><strong>4. Odpowiedzialność i etyka:</strong> Projektujemy systemy zgodne z prawem, etyką i ochroną danych.</li>
+                    <li><strong>5. Precyzja i jakość:</strong> Dbamy o najwyższą dokładność analiz i niezawodność rozwiązań.</li>
+                    <li><strong>6. Współpraca:</strong> Budujemy relacje z lekarzami, placówkami i ekspertami.</li>
+                </ul>
+            </div>
+
+            <div class="about-column">
+                <h3 class="column-header">Nasze Cele</h3>
+                
+                <div class="goals-box">
+                    <h4>Cele strategiczne</h4>
+                    <ul>
+                        <li>Rozwój systemów AI do analizy danych i wspomagania diagnozy.</li>
+                        <li>Skrócenie czasu przetwarzania danych klinicznych.</li>
+                        <li>Zwiększenie skuteczności decyzji medycznych.</li>
+                        <li>Integracja AI z infrastrukturą IT szpitali i klinik.</li>
+                    </ul>
+                </div>
+
+                <div class="goals-box" style="margin-top: 20px;">
+                    <h4>Cele długoterminowe</h4>
+                    <ul>
+                        <li>Status zaufanego partnera technologicznego w sektorze zdrowia.</li>
+                        <li>Poprawa dostępności i jakości opieki zdrowotnej.</li>
+                        <li>Ekspansja rozwiązań na rynki międzynarodowe.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="tech">
+        <div class="section-title">
+            <h2>Nasze Rozwiązania</h2>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <h3>Analiza Obrazowa</h3>
+                <p>Wykorzystujemy splotowe sieci neuronowe do detekcji zmian patologicznych w badaniach RTG, TK i Rezonansie.</p>
+            </div>
+            <div class="card">
+                <h3>Predykcja Kliniczna</h3>
+                <p>Systemy wczesnego ostrzegania analizujące parametry życiowe pacjenta w czasie rzeczywistym.</p>
+            </div>
+            <div class="card">
+                <h3>Optymalizacja Placówek</h3>
+                <p>Algorytmy zarządzające przepływem pacjentów i zasobami szpitalnymi dla zwiększenia efektywności.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <style="padding: 100px 10%; background: #f8fafc; font-family: 'Inter', sans-serif;">
+    <div style="max-width: 600px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center;">
+        
+        <h2 style="color: #2c52a1; margin-bottom: 10px;">Skontaktuj się z nami</h2>
+        <p style="color: #666; margin-bottom: 30px;">Wyślij zapytanie bezpośrednio na adres: kairoq2022@gmail.com</p>
+
+        <form action="mailto:kairoq2022@gmail.com" method="post" enctype="text/plain" style="text-align: left;">
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600;">Imię i Nazwisko:</label>
+                <input type="text" name="name" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600;">Temat wiadomości:</label>
+                <input type="text" name="subject" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600;">Treść wiadomości:</label>
+                <textarea name="message" rows="5" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; resize: vertical;"></textarea>
+            </div>
+
+            <button type="submit" style="width: 100%; background: #2c52a1; color: white; padding: 15px; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; transition: 0.3s;">
+                Wyślij wiadomość
+            </button>
+        </form>
+
+    </div>
+</section>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 MASI-AI | Inteligencja Medyczna. Wszystkie prawa zastrzeżone.</p>
+    </footer>
+
+</body>
+</html>
